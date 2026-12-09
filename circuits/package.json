@@ -1,0 +1,19 @@
+{
+  "name": "@zk-kyc/circuits",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Circom-Circuit für den datensparsamen KYC-Nachweis (Alter, EU-Wohnsitz, Nullifier)",
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "test": "node --test --test-concurrency=1 test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "devDependencies": {
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.5"
+  }
+}
