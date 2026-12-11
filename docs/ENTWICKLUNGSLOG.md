@@ -18,3 +18,8 @@ funktioniert hat.
 | 2026-12-10 | Problem | contracts/Tests | Adressvergleich schlug fehl. | viem liefert Adressen aus dem Contract im Checksum-Format (Groß-/Kleinschreibung). | Vergleich mit `getAddress()`. |
 | 2026-12-10 | Schwäche | contracts | Datumstoleranz von einem Tag, UTC statt Ortszeit, Verifikation läuft nicht ab, Issuer-Schlüssel unveränderlich. | Prototyp-Umfang, Abwägung in ADR-0004 | Dokumentiert in ADR-0004. |
 | 2026-12-10 | Abweichung | contracts | Generierter Verifier steht unter GPL-3.0. | Vorgabe von snarkjs | Lizenzfrage vor Veröffentlichung klären (ADR-0004). |
+| 2026-12-11 | Problem | wallet | Tests brachen mit `ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX` ab. | Node unterstützt beim nativen Type-Stripping keine Konstruktor-Parameter-Properties (`private readonly x` im Konstruktor). | Explizite Felder mit `#private`. |
+| 2026-12-11 | Problem | wallet | `tsc` kannte `node:crypto`, `Buffer` und `URL` nicht. | TypeScript 7 bindet `@types/node` nicht mehr automatisch ein. | `"types": ["node"]` in der `tsconfig.json`. |
+| 2026-12-11 | Fehlschlag | contracts/Demo | Der Front-Running-Versuch scheiterte in der Demo zwar, aber am Nullifier statt an der Adressbindung. | Angriff wurde *nach* der Transaktion des Opfers ausgeführt; echtes Front-Running geschieht davor. | Reihenfolge korrigiert, jetzt `InvalidProof`. |
+| 2026-12-11 | Abweichung | wallet | Credential folgt W3C VC 2.0, nutzt aber einen eigenen Proof-Typ statt einer Standard-Cryptosuite; EUDI-PID wäre SD-JWT VC oder mdoc. | Signatur muss im Circuit prüfbar sein (ADR-0003). | ADR-0005. |
+| 2026-12-11 | Schwäche | wallet | Holder-Geheimnis unverschlüsselt gespeichert; Ausstellerstelle prüft keine Identität. | Prototyp-Umfang | ADR-0005. |

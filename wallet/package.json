@@ -1,0 +1,20 @@
+{
+  "name": "@zk-kyc/wallet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "engines": {
+    "node": ">=22.10"
+  },
+  "dependencies": {
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.5"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}

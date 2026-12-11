@@ -51,7 +51,12 @@ npm install
 npm test        # 12 Tests mit echten Beweisen: Front-Running, Sybil-Schutz, Datum, Gas
 ```
 
-Weitere Anleitungen folgen in den jeweiligen Unterordnern.
+## Schnellstart: Wallet und Gesamtablauf
+
+```bash
+cd wallet && npm install && npm test   # 9 Tests: Ausstellung, Empfang, Vorprüfung, Beweis
+cd ../contracts && npm run demo        # Ausstellerstelle → Wallet → Beweis → KYCGate (lokale Chain)
+```
 
 ## Hinweis
 

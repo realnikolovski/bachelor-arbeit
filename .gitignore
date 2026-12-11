@@ -71,3 +71,6 @@ stark/**/target/
 # Schriftliche Arbeit und Planung (liegen nur lokal)
 # ============================================================
 thesis/
+
+# Gespeicherte Wallets enthalten das Holder-Geheimnis (ADR-0005)
+*.wallet.json
