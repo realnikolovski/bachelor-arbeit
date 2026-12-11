@@ -27,7 +27,7 @@ erzeugt und von einem Smart Contract geprüft; ein Nullifier verhindert Mehrfach
 
 ## Voraussetzungen
 
-- Node.js ≥ 20, npm
+- Node.js ≥ 22.10, npm
 - Circom 2.2.2 (snarkjs kommt über npm)
 - Rust (für `stark/`)
 
@@ -38,7 +38,17 @@ cargo install --locked --git https://github.com/iden3/circom.git --tag v2.2.2 ci
 cd circuits
 npm install
 npm run build   # Kompilieren + Groth16-Setup (ca. 4 min beim ersten Mal)
-npm test        # 13 Tests: gültige und manipulierte Nachweise
+npm test        # 14 Tests: gültige und manipulierte Nachweise
+```
+
+## Schnellstart: Contracts
+
+Setzt einen fertigen Circuit-Build voraus (Verifier und Beweis-Artefakte aus `circuits/build`).
+
+```bash
+cd contracts
+npm install
+npm test        # 12 Tests mit echten Beweisen: Front-Running, Sybil-Schutz, Datum, Gas
 ```
 
 Weitere Anleitungen folgen in den jeweiligen Unterordnern.

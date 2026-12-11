@@ -15,8 +15,10 @@ include "../node_modules/circomlib/circuits/bitify.circom";
  *   4. EU-Wohnsitz:        residenceCountry ∈ {27 EU-Mitgliedstaaten} (ISO 3166-1 numerisch)
  *   5. Bindung an Holder:  Credential enthält Poseidon(holderSecret)
  *   6. Nullifier:          Poseidon(holderSecret, scope) – eindeutig je Holder und Anwendung
+ *   7. Adressbindung:      boundAddress ist Teil der öffentlichen Eingaben; der Contract
+ *                          vergleicht es mit msg.sender (Schutz gegen Front-Running).
  *
- * Öffentlich:  issuerAx, issuerAy, currentDate, minAgeYears, scope, nullifier (Ausgabe)
+ * Öffentlich:  issuerAx, issuerAy, currentDate, minAgeYears, scope, boundAddress, nullifier (Ausgabe)
  * Privat:      birthDate, residenceCountry, expiryDate, holderSecret, Signatur (R8x, R8y, S)
  *
  * Datumsformat JJJJMMTT: Die Addition von minAgeYears * 10000 entspricht exakt
@@ -74,6 +76,7 @@ template KycProof() {
     signal input currentDate;    // JJJJMMTT, vom Contract gegen block.timestamp geprüft
     signal input minAgeYears;    // z. B. 18
     signal input scope;          // Anwendungskennung (z. B. Contract-Adresse)
+    signal input boundAddress;   // Ethereum-Adresse, die den Nachweis einreichen darf
 
     // ---------------- private Eingaben --------------------
     signal input birthDate;         // JJJJMMTT
@@ -137,6 +140,12 @@ template KycProof() {
     n.inputs[0] <== holderSecret;
     n.inputs[1] <== scope;
     nullifier <== n.out;
+
+    // 7) Adressbindung: boundAddress geht in keine Prüfung ein, muss aber in einer
+    //    Constraint vorkommen, damit es fest an den Beweis gebunden ist
+    //    (gleiches Vorgehen wie Semaphore). Ein Beweis für Adresse A ist für Adresse B ungültig.
+    signal boundAddressSquared;
+    boundAddressSquared <== boundAddress * boundAddress;
 }
 
-component main { public [issuerAx, issuerAy, currentDate, minAgeYears, scope] } = KycProof();
+component main { public [issuerAx, issuerAy, currentDate, minAgeYears, scope, boundAddress] } = KycProof();

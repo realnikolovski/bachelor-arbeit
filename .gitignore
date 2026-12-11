@@ -44,6 +44,9 @@ pnpm-debug.log*
 contracts/artifacts/
 contracts/cache/
 contracts/typechain-types/
+contracts/ignition/deployments/chain-31337/
+# Verifier wird aus circuits/build kopiert und passt nur zum lokalen zkey (ADR-0004)
+contracts/contracts/Groth16Verifier.sol
 gas-report.txt
 
 # ============================================================

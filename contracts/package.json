@@ -1,0 +1,23 @@
+{
+  "name": "@zk-kyc/contracts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-verifier": "cp ../circuits/build/Groth16Verifier.sol contracts/Groth16Verifier.sol",
+    "prebuild": "npm run sync-verifier",
+    "build": "hardhat build",
+    "pretest": "npm run sync-verifier",
+    "test": "hardhat test",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "engines": {
+    "node": ">=22.10"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",
+    "hardhat": "3.25.0",
+    "snarkjs": "0.7.5",
+    "typescript": "7.0.2",
+    "viem": "2.58.10"
+  }
+}

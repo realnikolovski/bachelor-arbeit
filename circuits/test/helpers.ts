@@ -48,6 +48,7 @@ export async function setup() {
     currentDate: number;
     minAgeYears?: number;
     scope: bigint;
+    boundAddress?: bigint;
     pubKey?: typeof issuerPubKey;
   }) {
     const pk = opts.pubKey ?? issuerPubKey;
@@ -57,6 +58,7 @@ export async function setup() {
       currentDate: opts.currentDate.toString(),
       minAgeYears: (opts.minAgeYears ?? 18).toString(),
       scope: opts.scope.toString(),
+      boundAddress: (opts.boundAddress ?? 0x1111111111111111111111111111111111111111n).toString(),
       birthDate: opts.attrs.birthDate.toString(),
       residenceCountry: opts.attrs.residenceCountry.toString(),
       expiryDate: opts.attrs.expiryDate.toString(),

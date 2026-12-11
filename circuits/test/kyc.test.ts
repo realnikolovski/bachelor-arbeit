@@ -39,7 +39,7 @@ test("gültiger Nachweis: Proof wird erzeugt und verifiziert", async () => {
   const expectedNullifier = h.hash([BigInt(input.holderSecret), SCOPE]);
   assert.deepEqual(publicSignals, [
     expectedNullifier.toString(), input.issuerAx, input.issuerAy,
-    input.currentDate, input.minAgeYears, input.scope,
+    input.currentDate, input.minAgeYears, input.scope, input.boundAddress,
   ]);
   // Keine privaten Attribute in den öffentlichen Signalen
   for (const secret of [input.birthDate, input.residenceCountry, input.holderSecret]) {
@@ -53,6 +53,14 @@ test("manipulierte öffentliche Signale werden vom Verifier abgelehnt", async ()
   const tampered = [...publicSignals];
   tampered[4] = "16"; // minAgeYears 18 → 16
   assert.equal(await snarkjs.groth16.verify(vkey, tampered, proof), false);
+});
+
+test("Adressbindung: Beweis für Adresse A ist mit Adresse B ungültig (Front-Running)", async () => {
+  const { proof, publicSignals } = await snarkjs.groth16.fullProve(valid(), WASM, ZKEY);
+  const vkey = JSON.parse(readFileSync(VKEY, "utf8"));
+  const stolen = [...publicSignals];
+  stolen[6] = (0x2222222222222222222222222222222222222222n).toString();
+  assert.equal(await snarkjs.groth16.verify(vkey, stolen, proof), false);
 });
 
 test("Volljährigkeit: genau am 18. Geburtstag gültig", async () => {

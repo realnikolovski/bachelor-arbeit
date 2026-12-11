@@ -13,7 +13,7 @@ Anwendung nur einmal verwendet werden, und gefälschte Attribute müssen ausgesc
 
 ## Entscheidung
 
-Circuit `circuits/src/kyc.circom` (Circom 2.2.2, circomlib 2.0.5), 9 965 Constraints:
+Circuit `circuits/src/kyc.circom` (Circom 2.2.2, circomlib 2.0.5), 9 966 Constraints:
 
 | Baustein | Umsetzung |
 |---|---|
@@ -24,8 +24,9 @@ Circuit `circuits/src/kyc.circom` (Circom 2.2.2, circomlib 2.0.5), 9 965 Constra
 | Holder-Bindung | Credential enthält Commitment `Poseidon(holderSecret)` |
 | Einmaligkeit | Nullifier `Poseidon(holderSecret, scope)` als öffentliche Ausgabe |
 | Feldüberlauf | `Num2Bits(32)` auf alle Datumswerte vor den Vergleichen |
+| Adressbindung | öffentliche Eingabe `boundAddress`, in einer Constraint verwendet (Nachtrag, s. u.) |
 
-Öffentlich: `nullifier, issuerAx, issuerAy, currentDate, minAgeYears, scope`.
+Öffentlich: `nullifier, issuerAx, issuerAy, currentDate, minAgeYears, scope, boundAddress`.
 Privat: Geburtsdatum, Land, Ablaufdatum, Holder-Geheimnis, Signatur.
 
 ## Betrachtete Alternativen
@@ -50,7 +51,16 @@ Privat: Geburtsdatum, Land, Ablaufdatum, Holder-Geheimnis, Signatur.
   anderen Person den Nachweis. Der Nullifier verhindert nur die Mehrfachnutzung pro `scope`.
 - Die Prüfung von `currentDate` gegen die echte Zeit muss der Contract übernehmen.
 
+## Nachtrag 2026-12-10: Adressbindung
+
+Beim Entwurf des Contracts (ADR-0004) fiel auf, dass der Beweis an keine Adresse gebunden war.
+Ein Angreifer hätte eine Transaktion im Mempool abfangen und denselben Beweis von seiner
+Adresse einreichen können (Front-Running): Seine Adresse wäre verifiziert und der Nullifier
+des echten Nutzers verbraucht. Lösung nach dem Vorbild von Semaphore: zusätzliche öffentliche
+Eingabe `boundAddress`, die über `boundAddress²` in einer Constraint vorkommt. Der Contract
+setzt dafür `msg.sender` ein. Kosten: 1 Constraint, neues Trusted Setup.
+
 ## Review
 
-- Code geprüft am: 2026-12-09
-- Tests: `cd circuits && npm run build && npm test` (13 Tests, alle bestanden)
+- Code geprüft am: 2026-12-09, Nachtrag 2026-12-10
+- Tests: `cd circuits && npm run build && npm test` (14 Tests, alle bestanden)
