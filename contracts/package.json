@@ -9,7 +9,8 @@
     "pretest": "npm run sync-verifier",
     "test": "hardhat test",
     "typecheck": "tsc --noEmit -p .",
-    "demo": "hardhat run scripts/demo.ts"
+    "demo": "hardhat run scripts/demo.ts",
+    "benchmark": "hardhat run scripts/benchmark.ts"
   },
   "engines": {
     "node": ">=22.10"

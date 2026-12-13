@@ -58,6 +58,14 @@ cd wallet && npm install && npm test   # 9 Tests: Ausstellung, Empfang, Vorprüf
 cd ../contracts && npm run demo        # Ausstellerstelle → Wallet → Beweis → KYCGate (lokale Chain)
 ```
 
+## Benchmarks
+
+```bash
+cd contracts && npm run benchmark      # n = 30, Dauer ca. 1 min; BENCH_N=5 für einen Schnelltest
+```
+
+Ergebnisse mit Rohdaten und Messumgebung liegen in `benchmarks/results/`, die Methodik in ADR-0006.
+
 ## Hinweis
 
 Forschungsprototyp, **nicht für den Produktivbetrieb** geeignet. Der Trusted Setup ist

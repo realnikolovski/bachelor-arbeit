@@ -49,7 +49,7 @@ TypeScript-Bibliothek `wallet/` (Node ≥ 22.10, natives Type-Stripping, circoml
 - **Holder-Geheimnis unverschlüsselt** auf der Platte; wer die Datei hat, kann Beweise erzeugen.
 - **Datum aus der Blockzeit:** Die Wallet nutzt nicht die lokale Uhr, damit Beweis und
   Contract-Prüfung dasselbe Datum sehen.
-- Gemessen in der Demo (MacBook, lokal): Beweis ≈ 1,1–1,2 s, `verify()` ≈ 308 000 Gas,
+- Gemessen in der Demo (MacBook, lokal, Einzelwert inkl. Kaltstart): Beweis ≈ 1,1–1,2 s; systematische Messung in ADR-0006 (Mittelwert ≈ 0,70 s, Kaltstart ≈ 0,9 s), `verify()` ≈ 308 000 Gas,
   Calldata 324 Byte. Belastbare Werte erst mit den Benchmarks (n = 30).
 
 ## Review
