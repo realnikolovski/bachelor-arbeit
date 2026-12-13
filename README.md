@@ -66,6 +66,20 @@ cd contracts && npm run benchmark      # n = 30, Dauer ca. 1 min; BENCH_N=5 für
 
 Ergebnisse mit Rohdaten und Messumgebung liegen in `benchmarks/results/`, die Methodik in ADR-0006.
 
+## Sepolia-Testnetz
+
+Voraussetzung: RPC-URL und Schlüssel eines **reinen Testkontos** im Hardhat-Keystore, etwas Sepolia-ETH.
+
+```bash
+cd contracts
+npx hardhat keystore set SEPOLIA_RPC_URL
+npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+npm run sepolia                          # deployt einmalig, danach 10 Verifikationen (SEPOLIA_N=…)
+```
+
+Adressen stehen in `contracts/deployments/sepolia.json`, Entscheidungen in ADR-0007.
+`circuits/build/kyc.zkey` und `contracts/secrets/` sichern: ohne sie ist der deployte Contract nicht mehr nutzbar.
+
 ## Hinweis
 
 Forschungsprototyp, **nicht für den Produktivbetrieb** geeignet. Der Trusted Setup ist

@@ -74,3 +74,5 @@ thesis/
 
 # Gespeicherte Wallets enthalten das Holder-Geheimnis (ADR-0005)
 *.wallet.json
+# Deployments auf dem lokalen Testknoten (nur Sepolia wird versioniert)
+contracts/deployments/localhost.json

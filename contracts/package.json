@@ -10,7 +10,8 @@
     "test": "hardhat test",
     "typecheck": "tsc --noEmit -p .",
     "demo": "hardhat run scripts/demo.ts",
-    "benchmark": "hardhat run scripts/benchmark.ts"
+    "benchmark": "hardhat run scripts/benchmark.ts",
+    "sepolia": "hardhat run scripts/sepolia.ts --network sepolia"
   },
   "engines": {
     "node": ">=22.10"
