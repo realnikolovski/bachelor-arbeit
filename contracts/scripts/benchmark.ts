@@ -1,7 +1,8 @@
 // Messreihe für Kap. 5.2: Beweiszeit, Off-Chain-Verifikation, Gas und Größen (Groth16, lokale Chain).
 //   npm run benchmark                  (n = 30)
 //   BENCH_N=5 npm run benchmark        (Schnelltest)
-// Ergebnis: benchmarks/results/groth16-local-<Datum>.json und .csv
+//   BENCH_HARDFORK=amsterdam npm run benchmark   (Gasregeln von Glamsterdam, wie auf Sepolia; ADR-0006)
+// Ergebnis: benchmarks/results/groth16-local-<Hardfork>-<Datum>.json und .csv
 import { execSync } from "node:child_process";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -16,7 +17,10 @@ const ROOT = new URL("../../", import.meta.url).pathname;
 const BUILD = ROOT + "circuits/build/";
 const OUT = ROOT + "benchmarks/results/";
 
-const { viem, networkHelpers } = await network.create();
+const HARDFORK = process.env.BENCH_HARDFORK; // leer = Standard von Hardhat (aktuelle Mainnet-Regeln)
+const connection = await network.create(HARDFORK ? { override: { hardfork: HARDFORK } } : undefined);
+const { viem, networkHelpers } = connection;
+const hardfork = String((connection.networkConfig as { hardfork?: string }).hardfork);
 const publicClient = await viem.getPublicClient();
 const vkey = JSON.parse(await readFile(BUILD + "verification_key.json", "utf8"));
 
@@ -167,6 +171,7 @@ const environment = {
   snarkjs: await pkg("contracts/node_modules/snarkjs/package.json"),
   hardhat: await pkg("contracts/node_modules/hardhat/package.json"),
   chain: "Hardhat-EDR (lokal, in-process)",
+  hardfork,
   method: `Kaltstart separat, ${WARMUP} Aufwärmläufe verworfen, dann n=${N} Erst- und n=${N} Wiederverifikationen; ` +
     "Beweiszeit = snarkjs groth16.fullProve (Witness + Beweis), gemessen in HolderWallet.prove",
 };
@@ -174,13 +179,13 @@ const result = { environment, circuit, sizes, deployGas, coldStartMs: Math.round
 
 await mkdir(OUT, { recursive: true });
 const stamp = environment.date.slice(0, 10);
-await writeFile(`${OUT}groth16-local-${stamp}.json`, JSON.stringify(result, null, 2) + "\n");
+await writeFile(`${OUT}groth16-local-${hardfork}-${stamp}.json`, JSON.stringify(result, null, 2) + "\n");
 const cols = Object.keys(samples[0]) as (keyof Sample)[];
 const csv = [cols.join(","), ...samples.map((s) => cols.map((c) => typeof s[c] === "number" ? Math.round((s[c] as number) * 100) / 100 : s[c]).join(","))];
-await writeFile(`${OUT}groth16-local-${stamp}.csv`, csv.join("\n") + "\n");
+await writeFile(`${OUT}groth16-local-${hardfork}-${stamp}.csv`, csv.join("\n") + "\n");
 
 console.log(JSON.stringify({ circuit, sizes, deployGas, coldStartMs: result.coldStartMs, summary }, null, 2));
-console.log(`\nGespeichert: benchmarks/results/groth16-local-${stamp}.{json,csv}`);
+console.log(`\nGespeichert: benchmarks/results/groth16-local-${hardfork}-${stamp}.{json,csv}`);
 await shutdown();
 
 // ---- Hilfsfunktionen ------------------------------------------------------------------

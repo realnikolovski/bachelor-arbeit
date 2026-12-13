@@ -11,7 +11,8 @@
     "snarkjs": "0.7.5",
     "hardhat": "3.25.0",
     "chain": "Hardhat-EDR (lokal, in-process)",
-    "method": "Kaltstart separat, 3 Aufwärmläufe verworfen, dann n=30 Erst- und n=30 Wiederverifikationen; Beweiszeit = snarkjs groth16.fullProve (Witness + Beweis), gemessen in HolderWallet.prove"
+    "method": "Kaltstart separat, 3 Aufwärmläufe verworfen, dann n=30 Erst- und n=30 Wiederverifikationen; Beweiszeit = snarkjs groth16.fullProve (Witness + Beweis), gemessen in HolderWallet.prove",
+    "hardfork": "osaka (Standard von Hardhat 3.25; nachträglich ergänzt)"
   },
   "circuit": {
     "constraints": 9966,

@@ -62,6 +62,7 @@ cd ../contracts && npm run demo        # Ausstellerstelle → Wallet → Beweis 
 
 ```bash
 cd contracts && npm run benchmark      # n = 30, Dauer ca. 1 min; BENCH_N=5 für einen Schnelltest
+BENCH_HARDFORK=amsterdam npm run benchmark   # Gasregeln von Glamsterdam (wie Sepolia)
 ```
 
 Ergebnisse mit Rohdaten und Messumgebung liegen in `benchmarks/results/`, die Methodik in ADR-0006.

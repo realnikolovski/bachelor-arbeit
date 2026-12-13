@@ -1,0 +1,642 @@
+{
+  "environment": {
+    "date": "2026-12-13T20:45:53.920Z",
+    "gitCommit": "07cf847",
+    "gitDirty": true,
+    "cpu": "Apple M1",
+    "cpuCores": 8,
+    "memoryGiB": 16,
+    "platform": "darwin 25.3.0 arm64",
+    "node": "v24.21.0",
+    "snarkjs": "0.7.5",
+    "hardhat": "3.25.0",
+    "chain": "Hardhat-EDR (lokal, in-process)",
+    "hardfork": "amsterdam",
+    "method": "Kaltstart separat, 3 Aufwärmläufe verworfen, dann n=30 Erst- und n=30 Wiederverifikationen; Beweiszeit = snarkjs groth16.fullProve (Witness + Beweis), gemessen in HolderWallet.prove"
+  },
+  "circuit": {
+    "constraints": 9966,
+    "privateInputs": 7,
+    "publicInputs": 6,
+    "outputs": 1,
+    "wires": 9963
+  },
+  "sizes": {
+    "proofBytesSolidity": 256,
+    "calldataBytesVerify": 324,
+    "zkeyBytes": 5292957,
+    "wasmBytes": 3456803,
+    "verificationKeyBytes": 4027,
+    "verifierRuntimeBytes": 1910,
+    "kycGateRuntimeBytes": 2142
+  },
+  "deployGas": {
+    "Groth16Verifier": 3161350,
+    "KYCGate": 3524465
+  },
+  "coldStartMs": 855,
+  "summary": {
+    "provingMs": {
+      "n": 60,
+      "mean": 699.35,
+      "sd": 21.03,
+      "median": 691.9,
+      "min": 676.95,
+      "max": 769.2,
+      "ci95": [
+        693.92,
+        704.78
+      ]
+    },
+    "verifyOffchainMs": {
+      "n": 60,
+      "mean": 11.75,
+      "sd": 3.42,
+      "median": 9.86,
+      "min": 9.4,
+      "max": 25.08,
+      "ci95": [
+        10.87,
+        12.64
+      ]
+    },
+    "gasErstverifikation": {
+      "n": 30,
+      "mean": 478750.4,
+      "sd": 13.52,
+      "median": 478748,
+      "min": 478724,
+      "max": 478772,
+      "ci95": [
+        478745.35,
+        478755.45
+      ]
+    },
+    "gasWiederverifikation": {
+      "n": 30,
+      "mean": 272945,
+      "sd": 13.28,
+      "median": 272951,
+      "min": 272915,
+      "max": 272963,
+      "ci95": [
+        272940.04,
+        272949.96
+      ]
+    },
+    "calldataGas": {
+      "n": 30,
+      "mean": 4826.4,
+      "sd": 13.52,
+      "median": 4824,
+      "min": 4800,
+      "max": 4848,
+      "ci95": [
+        4821.35,
+        4831.45
+      ]
+    }
+  },
+  "samples": [
+    {
+      "run": 1,
+      "kind": "erst",
+      "provingMs": 709.822709,
+      "verifyOffchainMs": 17.63799999999992,
+      "gasUsed": 478724,
+      "calldataBytes": 324,
+      "calldataGas": 4800
+    },
+    {
+      "run": 2,
+      "kind": "erst",
+      "provingMs": 685.661959,
+      "verifyOffchainMs": 16.59387499999957,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 3,
+      "kind": "erst",
+      "provingMs": 700.495167,
+      "verifyOffchainMs": 16.933917000000292,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 4,
+      "kind": "erst",
+      "provingMs": 683.5260420000004,
+      "verifyOffchainMs": 9.941250000000764,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 5,
+      "kind": "erst",
+      "provingMs": 685.9949580000002,
+      "verifyOffchainMs": 9.660250000000815,
+      "gasUsed": 478772,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 6,
+      "kind": "erst",
+      "provingMs": 681.1662080000006,
+      "verifyOffchainMs": 16.1612499999992,
+      "gasUsed": 478736,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 7,
+      "kind": "erst",
+      "provingMs": 767.3877909999992,
+      "verifyOffchainMs": 12.369999999998981,
+      "gasUsed": 478736,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 8,
+      "kind": "erst",
+      "provingMs": 690.4847090000003,
+      "verifyOffchainMs": 9.631375000000844,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 9,
+      "kind": "erst",
+      "provingMs": 696.110917,
+      "verifyOffchainMs": 9.93658300000061,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 10,
+      "kind": "erst",
+      "provingMs": 686.0057919999999,
+      "verifyOffchainMs": 10.158333000001221,
+      "gasUsed": 478772,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 11,
+      "kind": "erst",
+      "provingMs": 697.5560420000002,
+      "verifyOffchainMs": 15.724499999998443,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 12,
+      "kind": "erst",
+      "provingMs": 689.7704589999994,
+      "verifyOffchainMs": 9.912499999998545,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 13,
+      "kind": "erst",
+      "provingMs": 689.3584579999988,
+      "verifyOffchainMs": 9.740750000000844,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 14,
+      "kind": "erst",
+      "provingMs": 692.2203339999996,
+      "verifyOffchainMs": 9.68945800000074,
+      "gasUsed": 478736,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 15,
+      "kind": "erst",
+      "provingMs": 753.200417,
+      "verifyOffchainMs": 16.210250000000087,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 16,
+      "kind": "erst",
+      "provingMs": 676.9547920000005,
+      "verifyOffchainMs": 9.730042000002868,
+      "gasUsed": 478724,
+      "calldataBytes": 324,
+      "calldataGas": 4800
+    },
+    {
+      "run": 17,
+      "kind": "erst",
+      "provingMs": 685.018458999999,
+      "verifyOffchainMs": 9.49920800000109,
+      "gasUsed": 478736,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 18,
+      "kind": "erst",
+      "provingMs": 697.5850829999981,
+      "verifyOffchainMs": 13.302416999998968,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 19,
+      "kind": "erst",
+      "provingMs": 690.2407079999975,
+      "verifyOffchainMs": 11.288917000001675,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 20,
+      "kind": "erst",
+      "provingMs": 769.203207999999,
+      "verifyOffchainMs": 21.110334000000876,
+      "gasUsed": 478772,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 21,
+      "kind": "erst",
+      "provingMs": 703.135707999998,
+      "verifyOffchainMs": 10.003791999999521,
+      "gasUsed": 478736,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 22,
+      "kind": "erst",
+      "provingMs": 690.8306249999987,
+      "verifyOffchainMs": 9.877874999998312,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 23,
+      "kind": "erst",
+      "provingMs": 691.2897499999999,
+      "verifyOffchainMs": 9.715167000002111,
+      "gasUsed": 478736,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 24,
+      "kind": "erst",
+      "provingMs": 693.2495839999974,
+      "verifyOffchainMs": 10.78691599999729,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 25,
+      "kind": "erst",
+      "provingMs": 679.0990829999973,
+      "verifyOffchainMs": 9.744082999997772,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 26,
+      "kind": "erst",
+      "provingMs": 693.4492500000015,
+      "verifyOffchainMs": 9.495167000000947,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 27,
+      "kind": "erst",
+      "provingMs": 692.1441249999989,
+      "verifyOffchainMs": 11.46495899999718,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 28,
+      "kind": "erst",
+      "provingMs": 683.1350840000014,
+      "verifyOffchainMs": 9.776041000000987,
+      "gasUsed": 478772,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 29,
+      "kind": "erst",
+      "provingMs": 691.205541000003,
+      "verifyOffchainMs": 9.514125000001513,
+      "gasUsed": 478760,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 30,
+      "kind": "erst",
+      "provingMs": 688.4780000000028,
+      "verifyOffchainMs": 9.468832999998995,
+      "gasUsed": 478748,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 1,
+      "kind": "wieder",
+      "provingMs": 688.390958,
+      "verifyOffchainMs": 9.564125000000786,
+      "gasUsed": 272915,
+      "calldataBytes": 324,
+      "calldataGas": 4800
+    },
+    {
+      "run": 2,
+      "kind": "wieder",
+      "provingMs": 727.8340830000016,
+      "verifyOffchainMs": 9.83520800000042,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 3,
+      "kind": "wieder",
+      "provingMs": 748.9837079999998,
+      "verifyOffchainMs": 12.80975000000035,
+      "gasUsed": 272963,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 4,
+      "kind": "wieder",
+      "provingMs": 741.8291669999999,
+      "verifyOffchainMs": 10.133166999999958,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 5,
+      "kind": "wieder",
+      "provingMs": 690.203125,
+      "verifyOffchainMs": 15.358125000002474,
+      "gasUsed": 272963,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 6,
+      "kind": "wieder",
+      "provingMs": 688.8263340000012,
+      "verifyOffchainMs": 10.557749999999942,
+      "gasUsed": 272927,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 7,
+      "kind": "wieder",
+      "provingMs": 702.5007499999956,
+      "verifyOffchainMs": 9.747707999995328,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 8,
+      "kind": "wieder",
+      "provingMs": 681.7716250000012,
+      "verifyOffchainMs": 9.73320799999783,
+      "gasUsed": 272963,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 9,
+      "kind": "wieder",
+      "provingMs": 692.0017919999955,
+      "verifyOffchainMs": 15.390832999997656,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 10,
+      "kind": "wieder",
+      "provingMs": 689.5485409999965,
+      "verifyOffchainMs": 16.303082999998878,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 11,
+      "kind": "wieder",
+      "provingMs": 704.0073340000017,
+      "verifyOffchainMs": 9.462333000003127,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 12,
+      "kind": "wieder",
+      "provingMs": 687.8737919999985,
+      "verifyOffchainMs": 9.636583999999857,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 13,
+      "kind": "wieder",
+      "provingMs": 692.4727910000001,
+      "verifyOffchainMs": 17.600083999997878,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 14,
+      "kind": "wieder",
+      "provingMs": 696.0161250000019,
+      "verifyOffchainMs": 9.499625000004016,
+      "gasUsed": 272927,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 15,
+      "kind": "wieder",
+      "provingMs": 688.3290419999976,
+      "verifyOffchainMs": 9.556290999993507,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 16,
+      "kind": "wieder",
+      "provingMs": 700.7446659999987,
+      "verifyOffchainMs": 9.541374999993423,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 17,
+      "kind": "wieder",
+      "provingMs": 713.8976249999978,
+      "verifyOffchainMs": 25.07745799999975,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 18,
+      "kind": "wieder",
+      "provingMs": 753.7879170000015,
+      "verifyOffchainMs": 11.138417000001937,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 19,
+      "kind": "wieder",
+      "provingMs": 686.5267920000042,
+      "verifyOffchainMs": 9.485875000005763,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 20,
+      "kind": "wieder",
+      "provingMs": 700.6300409999967,
+      "verifyOffchainMs": 9.760042000001704,
+      "gasUsed": 272927,
+      "calldataBytes": 324,
+      "calldataGas": 4812
+    },
+    {
+      "run": 21,
+      "kind": "wieder",
+      "provingMs": 690.9804579999982,
+      "verifyOffchainMs": 9.541000000004715,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 22,
+      "kind": "wieder",
+      "provingMs": 699.6112910000011,
+      "verifyOffchainMs": 9.837541000000783,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 23,
+      "kind": "wieder",
+      "provingMs": 707.3225420000017,
+      "verifyOffchainMs": 9.403333000002021,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 24,
+      "kind": "wieder",
+      "provingMs": 691.7954170000012,
+      "verifyOffchainMs": 10.189500000000407,
+      "gasUsed": 272963,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 25,
+      "kind": "wieder",
+      "provingMs": 694.6199999999953,
+      "verifyOffchainMs": 9.544457999996666,
+      "gasUsed": 272915,
+      "calldataBytes": 324,
+      "calldataGas": 4800
+    },
+    {
+      "run": 26,
+      "kind": "wieder",
+      "provingMs": 689.9833750000034,
+      "verifyOffchainMs": 9.835457999994105,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 27,
+      "kind": "wieder",
+      "provingMs": 686.3547909999979,
+      "verifyOffchainMs": 9.556000000004133,
+      "gasUsed": 272939,
+      "calldataBytes": 324,
+      "calldataGas": 4824
+    },
+    {
+      "run": 28,
+      "kind": "wieder",
+      "provingMs": 693.1476669999975,
+      "verifyOffchainMs": 16.16241699999955,
+      "gasUsed": 272963,
+      "calldataBytes": 324,
+      "calldataGas": 4848
+    },
+    {
+      "run": 29,
+      "kind": "wieder",
+      "provingMs": 706.7640830000018,
+      "verifyOffchainMs": 16.185624999998254,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    },
+    {
+      "run": 30,
+      "kind": "wieder",
+      "provingMs": 690.577667000005,
+      "verifyOffchainMs": 9.745833000000857,
+      "gasUsed": 272951,
+      "calldataBytes": 324,
+      "calldataGas": 4836
+    }
+  ]
+}

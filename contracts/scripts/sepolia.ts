@@ -5,8 +5,8 @@
 //
 // 1) Deployt Groth16Verifier und KYCGate – oder verwendet ein früheres Deployment
 //    (deployments/<netz>.json).
-// 2) Erzeugt je Probe eine neue Wallet und eine frische Einmal-Adresse, die vom Deployer etwas
-//    ETH erhält, und reicht den Beweis ein. Gemessen werden Gas, Kosten und die Zeit bis zur
+// 2) Erzeugt je Probe eine neue Wallet und eine frische Einmal-Adresse, die vom Deployer genau
+//    die Gebühr für die geschätzte Gasmenge erhält, und reicht den Beweis ein. Gemessen werden Gas, Kosten und die Zeit bis zur
 //    Aufnahme in einen Block.
 // Ergebnis: benchmarks/results/<netz>-<Datum>T<Uhrzeit>.json (UTC)
 import { createHash, randomBytes } from "node:crypto";
@@ -112,11 +112,6 @@ const samples: Sample[] = [];
 log(`\n${N} Verifikationen:`);
 for (let i = 1; i <= N; i++) {
   const account = privateKeyToAccount(generatePrivateKey());
-  const fees = await publicClient.estimateFeesPerGas();
-  const funding = fees.maxFeePerGas * 400_000n * 2n; // doppelte Reserve für ~310 000 Gas
-  const fundHash = await deployer.sendTransaction({ to: account.address, value: funding });
-  await publicClient.waitForTransactionReceipt({ hash: fundHash });
-
   const wallet = HolderWallet.create();
   await wallet.receive(await issuer.issue({
     birthDate: "1999-04-15", residenceCountry: "DE",
@@ -124,11 +119,21 @@ for (let i = 1; i <= N; i++) {
   }));
   const today = timestampToInt((await publicClient.getBlock()).timestamp);
   const { call, provingTimeMs } = await wallet.prove({ ...base, address: account.address, today });
+  const args = [call.pA, call.pB, call.pC, call.nullifier, call.currentDate] as const;
+
+  // Gas und Gebühren ausdrücklich festlegen und die Einmal-Adresse genau dafür ausstatten.
+  // (Erster Lauf scheiterte, weil die Wallet beim Senden höhere Gebühren ansetzte als geschätzt.)
+  const gas = ((await gate.estimateGas.verify(args, { account: account.address })) * 12n) / 10n;
+  const { baseFeePerGas } = await publicClient.getBlock();
+  const maxPriorityFeePerGas = 1_000_000n; // 0,001 Gwei
+  const maxFeePerGas = (baseFeePerGas ?? 0n) * 3n + maxPriorityFeePerGas;
+  const fundHash = await deployer.sendTransaction({ to: account.address, value: gas * maxFeePerGas });
+  await publicClient.waitForTransactionReceipt({ hash: fundHash });
 
   const client = createWalletClient({ account, chain: publicClient.chain, transport: custom(connection.provider) });
   const asHolder = await viem.getContractAt("KYCGate", gate.address, { client: { wallet: client } });
   const t0 = performance.now();
-  const hash = await asHolder.write.verify([call.pA, call.pB, call.pC, call.nullifier, call.currentDate]);
+  const hash = await asHolder.write.verify(args, { gas, maxFeePerGas, maxPriorityFeePerGas });
   const r = await publicClient.waitForTransactionReceipt({ hash });
   const inclusionMs = performance.now() - t0;
   if (r.status !== "success") throw new Error(`verify() fehlgeschlagen: ${hash}`);
@@ -143,12 +148,12 @@ for (let i = 1; i <= N; i++) {
 }
 
 // ---- 4) Ergebnis ------------------------------------------------------------------------
-const gas = samples.map((s) => s.gasUsed);
+const gasList = samples.map((s) => s.gasUsed);
 const incl = samples.map((s) => s.inclusionMs).sort((a, b) => a - b);
 const summary = {
   n: N,
-  gasMin: Math.min(...gas), gasMax: Math.max(...gas),
-  gasMean: Math.round(gas.reduce((a, b) => a + b, 0) / N),
+  gasMin: Math.min(...gasList), gasMax: Math.max(...gasList),
+  gasMean: Math.round(gasList.reduce((a, b) => a + b, 0) / N),
   inclusionMsMedian: incl[Math.floor((N - 1) / 2)], inclusionMsMin: incl[0], inclusionMsMax: incl[N - 1],
 };
 log(`\nGas ${summary.gasMin}–${summary.gasMax} (Mittel ${summary.gasMean}) · ` +

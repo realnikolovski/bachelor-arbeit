@@ -1,0 +1,28 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x3f9589bfba26db075fd40c3b9519751231f9ae09",
+  "date": "2026-12-13T20:42:49.315Z",
+  "gitCommit": "07cf847",
+  "issuer": {
+    "Ax": "19480376880410018194754959506662337836743047534863515264555103797401284409685",
+    "Ay": "5776063231606145371211119626374459602538752286713951116426073395608380882307"
+  },
+  "minAgeYears": 18,
+  "artifactHashes": {
+    "zkey": "158f55e9a22128f79420c9ca0a7c326305def1210f02a4dd6f8ea9fd0aa89429",
+    "verificationKey": "270926b0d540b45c5b66f67690f39d18575260db477094d8e6b9693fd653a45b"
+  },
+  "Groth16Verifier": {
+    "address": "0xEA764C2DD883EdbaeDD850001E28B3F666B6DC7f",
+    "tx": "0xbf083aa7d44f9967d71cbc84be5a4617bff9608a129878c14f3d40e86c543070",
+    "gasUsed": 3161350,
+    "block": 12331397
+  },
+  "KYCGate": {
+    "address": "0xE2e833C0A4e2A66D96bbe29FeEb8320FDf38Bd37",
+    "tx": "0x3cb1d9142becc148acfdebad0dd15be5cb3b6c193900fe471c374535c2a19263",
+    "gasUsed": 3524453,
+    "block": 12331398
+  }
+}

@@ -41,3 +41,22 @@ einen Block braucht. Außerdem soll der Contract für Prüfende öffentlich eins
 - Die Latenz hängt von der Netzlast und dem RPC-Anbieter ab und ist nur eine Momentaufnahme.
 - Die Euro-Kosten auf Mainnet lassen sich aus Sepolia nicht ablesen (dort ist Gas fast kostenlos);
   sie werden mit Gaspreis und Kurs zu einem Stichtag berechnet.
+
+## Nachtrag 2026-12-13: Erster Lauf
+
+- Deployment erfolgreich (Adressen in `contracts/deployments/sepolia.json`), aber mit
+  3 161 350 bzw. 3 524 453 Gas statt lokal 466 090 bzw. 520 603. Grund: Sepolia nutzt den
+  Hardfork Glamsterdam (ADR-0006, Nachtrag).
+- Die erste Verifikation scheiterte: Die Einmal-Adresse war zu knapp ausgestattet, weil die
+  Wallet beim Senden höhere Gebühren ansetzte als vorher geschätzt. Jetzt werden Gaslimit
+  (Schätzung + 20 %) und Gebühren ausdrücklich gesetzt und die Adresse genau dafür ausgestattet.
+- Das Deployment bleibt gültig; spätere Läufe verwenden es wieder.
+
+## Nachtrag 2026-12-13: Messlauf (n = 10)
+
+Ergebnis in `benchmarks/results/sepolia-2026-12-13T2055.json`:
+
+- Gas `verify()`: 478 724 – 478 772 (Mittel 478 755). Identischer Bereich wie die lokale
+  Messreihe mit Hardfork „amsterdam“ – die lokale Messung bildet Sepolia exakt ab.
+- Zeit vom Senden bis zum Receipt: Median 12,5 s (12,5 – 13,0 s), also ein Slot.
+- Kosten bei 0,001 Gwei Gaspreis: ≈ 0,0000005 Sepolia-ETH je Verifikation (Testnetz, nicht übertragbar).

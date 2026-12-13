@@ -37,9 +37,25 @@ Messreihe mit Streuungsmaß, deren Rohdaten im Repository liegen.
 
 - Gemessen wird auf einem Entwicklungsrechner (Apple M1, 8 Kerne, Node mit Worker-Threads).
   Smartphones sind deutlich langsamer; die Werte sind eine **untere Schranke** für die Beweiszeit.
-- Die Gaswerte stammen aus der lokalen Hardhat-EVM. Der Gasverbrauch ist auf Sepolia und
-  Mainnet gleich (gleiche Opcode-Preise), die Kosten in Euro hängen vom Gaspreis ab und werden
-  separat mit Datum und Quelle angegeben.
+- Die Gaswerte stammen aus der lokalen Hardhat-EVM mit den Regeln des eingestellten Hardforks.
+  ~~Der Gasverbrauch ist auf Sepolia und Mainnet gleich.~~ **Falsch, siehe Nachtrag.** Die Kosten
+  in Euro hängen vom Gaspreis ab und werden separat mit Datum und Quelle angegeben.
 - Hintergrundlast auf dem Rechner beeinflusst die Zeiten. Deshalb Median und Ausreißer berichten.
 - Die finale Messreihe für die Arbeit wird nach dem Code-Freeze (18.12.) auf einem sauberen
   Commit wiederholt (`gitDirty: false`).
+
+## Nachtrag 2026-12-13: Zwei Regelwerke
+
+Beim Sepolia-Deployment (ADR-0007) lag der Gasverbrauch weit über den lokalen Werten. Ursache:
+Sepolia läuft bereits mit dem Hardfork Glamsterdam („amsterdam“), der das Anlegen von Zustand
+(neue Speicherplätze, Contract-Code) deutlich teurer macht (EIP-8037). Mainnet und der
+Standard von Hardhat 3.25 nutzen noch „osaka“.
+
+| Entscheidung | Begründung |
+|---|---|
+| Messreihe für beide Hardforks (`BENCH_HARDFORK=amsterdam`) | Osaka = heutiges Mainnet, Amsterdam = absehbares Mainnet und heutiges Sepolia. |
+| Hardfork im Dateinamen und in `environment.hardfork` | Messungen sind sonst nicht zuzuordnen. Die erste Datei wurde umbenannt und nachträglich ergänzt. |
+
+Kontrolle: Das Verifier-Deployment kostet lokal mit „amsterdam“ exakt so viel wie auf Sepolia
+(3 161 350 Gas). Hardhat kennzeichnet „amsterdam“ als experimentell; die Werte gelten für den
+Stand der EIPs in Hardhat 3.25 und können sich bis zur Mainnet-Aktivierung ändern.
