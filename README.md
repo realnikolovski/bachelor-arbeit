@@ -38,7 +38,7 @@ cargo install --locked --git https://github.com/iden3/circom.git --tag v2.2.2 ci
 cd circuits
 npm install
 npm run build   # Kompilieren + Groth16-Setup (ca. 4 min beim ersten Mal)
-npm test        # 14 Tests: gültige und manipulierte Nachweise
+npm test        # 16 Tests: gültige und manipulierte Nachweise, Feldüberlauf je Datum
 ```
 
 ## Schnellstart: Contracts
@@ -48,7 +48,7 @@ Setzt einen fertigen Circuit-Build voraus (Verifier und Beweis-Artefakte aus `ci
 ```bash
 cd contracts
 npm install
-npm test        # 12 Tests mit echten Beweisen: Front-Running, Sybil-Schutz, Datum, Gas
+npm test        # 13 Tests mit echten Beweisen: Front-Running, Sybil-Schutz, Datum, Chain-Bindung, Gas
 ```
 
 ## Schnellstart: Wallet und Gesamtablauf

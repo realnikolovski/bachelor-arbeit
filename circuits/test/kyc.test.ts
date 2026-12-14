@@ -116,14 +116,38 @@ test("fremdes Holder-Geheimnis passt nicht zum Credential", async () => {
   }));
 });
 
-test("Feldüberlauf beim Geburtsdatum wird durch Bereichsprüfung verhindert", async () => {
-  // p - 1 wäre ohne Num2Bits(32) ein „sehr kleines“ negatives Datum
-  const p = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
-  const attrs = { ...ADULT_DE, birthDate: 0 };
+// Feldüberlauf: p - 1 wäre ohne Bereichsprüfung ein „negatives“ Datum, das jeden Vergleich besteht
+// (z. B. Geburtsdatum p - 1 + 180000 ≡ 179999 ≤ heute). Der Issuer signiert hier den Überlaufwert selbst,
+// damit die Signatur gültig ist und der Test genau die Bereichsprüfung trifft. Erwartet wird ein Abbruch
+// in der Zeile des jeweiligen Num2Bits(32) in kyc.circom (Zeilennummer wird dort nachgeschlagen).
+const P = 21888242871839275222246405745257275088548364400416034343698204186575808495617n;
+const CIRCUIT_SRC = readFileSync(new URL("../src/kyc.circom", import.meta.url), "utf8").split("\n");
+const lineOf = (marker: string) => CIRCUIT_SRC.findIndex((l) => l.includes(marker)) + 1;
+
+async function assertRangeCheck(input: Record<string, string>, marker: string) {
+  const line = lineOf(marker);
+  assert.ok(line > 0, `Bereichsprüfung ${marker} nicht im Circuit gefunden`);
+  await assert.rejects(
+    snarkjs.wtns.calculate(input, WASM, { type: "mem" }),
+    new RegExp(`Num2Bits_\\d+ line: \\d+\\s+Error in template KycProof_\\d+ line: ${line}\\b`),
+  );
+}
+
+function signedWith(attrs: Attributes, currentDate: number | bigint = TODAY) {
   const holderSecret = h.newHolderSecret();
-  const input = h.circuitInput({ attrs, holderSecret, sig: h.issue(attrs, holderSecret), currentDate: TODAY, scope: SCOPE });
-  input.birthDate = (p - 1n).toString();
-  await assertRejected(input);
+  return h.circuitInput({ attrs, holderSecret, sig: h.issue(attrs, holderSecret), currentDate, scope: SCOPE });
+}
+
+test("Feldüberlauf: Geburtsdatum p − 1 scheitert an der Bereichsprüfung, nicht an der Signatur", async () => {
+  await assertRangeCheck(signedWith({ ...ADULT_DE, birthDate: P - 1n }), "rBirth.in");
+});
+
+test("Feldüberlauf: Ablaufdatum p − 1 scheitert an der Bereichsprüfung", async () => {
+  await assertRangeCheck(signedWith({ ...ADULT_DE, expiryDate: P - 1n }), "rExpiry.in");
+});
+
+test("Feldüberlauf: aktuelles Datum p − 1 scheitert an der Bereichsprüfung", async () => {
+  await assertRangeCheck(signedWith(ADULT_DE, P - 1n), "rNow.in");
 });
 
 test("Nullifier: gleich für gleichen Holder und Scope, verschieden je Scope", async () => {

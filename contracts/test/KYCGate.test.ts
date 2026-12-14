@@ -168,6 +168,31 @@ describe("KYCGate", () => {
     await time.setNextBlockTimestamp(NOON);
     await viem.assertions.revertWithCustomError(submit(gate, call), gate, "InvalidProof");
   });
+
+  it("Beweis gilt nur auf einer Chain: gleiche Contract-Adresse, andere Chain-ID → abgelehnt", async () => {
+    const { gate, alice, scope } = await loadFixture(deploy);
+    // Zweite, unabhängige Chain mit anderer Chain-ID. Gleiche Konten und gleiche Deploy-Reihenfolge
+    // ergeben dieselbe Contract-Adresse; der Scope unterscheidet sich dann nur durch die Chain-ID.
+    const other = await network.create({ override: { chainId: 31338 } });
+    await other.networkHelpers.time.increaseTo(NOON - 3600n);
+    const verifierB = await other.viem.deployContract("Groth16Verifier");
+    const [ax, ay] = issuer.issuerPubKey.map((c: unknown) => issuer.eddsa.F.toObject(c) as bigint);
+    const gateB = await other.viem.deployContract("KYCGate", [verifierB.address, ax, ay, 18]);
+    assert.equal(gateB.address, gate.address);
+    assert.notEqual(await gateB.read.scope(), scope);
+
+    const call = await prove(issuer, {
+      attrs: ADULT_DE, holderSecret: issuer.newHolderSecret(),
+      currentDate: TODAY, scope, boundAddress: alice.account.address,
+    });
+    await other.networkHelpers.time.setNextBlockTimestamp(NOON);
+    await other.viem.assertions.revertWithCustomError(submit(gateB, call), gateB, "InvalidProof");
+    // Gegenprobe: derselbe Beweis ist auf der ursprünglichen Chain gültig
+    await time.setNextBlockTimestamp(NOON);
+    await submit(gate, call);
+    assert.equal(await gate.read.isVerified([alice.account.address]), true);
+    await other.close?.();
+  });
 });
 
 describe("DateLib", () => {

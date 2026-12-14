@@ -8,9 +8,9 @@ export const ZKEY = BUILD + "kyc.zkey";
 export const VKEY = BUILD + "verification_key.json";
 
 export type Attributes = {
-  birthDate: number;        // JJJJMMTT
-  residenceCountry: number; // ISO 3166-1 numerisch
-  expiryDate: number;       // JJJJMMTT
+  birthDate: number | bigint;   // JJJJMMTT (bigint nur für Überlauf-Tests)
+  residenceCountry: number;     // ISO 3166-1 numerisch
+  expiryDate: number | bigint;  // JJJJMMTT
 };
 
 export async function setup() {
@@ -45,7 +45,7 @@ export async function setup() {
     attrs: Attributes;
     holderSecret: bigint;
     sig: { R8x: bigint; R8y: bigint; S: bigint };
-    currentDate: number;
+    currentDate: number | bigint;
     minAgeYears?: number;
     scope: bigint;
     boundAddress?: bigint;
