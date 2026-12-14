@@ -31,4 +31,11 @@ mit W3C Verifiable Credentials sowie einen Vergleich Groth16 vs. zk-STARK.
 ## Konsequenzen
 
 - STARK-Teil ist das größte Zeitrisiko → Timebox bis 2026-12-14; danach Fallback auf Literaturwerte (wird im Entwicklungslog dokumentiert).
-- Unterschiedliche Hash-Funktionen (Poseidon in Circom vs. SHA-256 in RISC Zero) erschweren den 1:1-Vergleich; muss in Kap. 5 diskutiert werden.
+- ~~Unterschiedliche Hash-Funktionen (Poseidon in Circom vs. SHA-256 in RISC Zero) erschweren den 1:1-Vergleich; muss in Kap. 5 diskutiert werden.~~ **Überholt, siehe Nachtrag.**
+
+## Nachtrag 2026-12-14: Hashfunktion im STARK-Teil
+
+Der RISC-Zero-Gast verwendet ebenfalls Poseidon (circom-kompatibel) und BabyJubJub, nicht SHA-256.
+Damit beweisen beide Systeme exakt dieselbe Aussage und liefern denselben Nullifier. Der Preis ist
+eine deutlich längere STARK-Beweiszeit, weil diese Operationen im Gast nicht beschleunigt sind.
+Begründung und Folgen in ADR-0008.

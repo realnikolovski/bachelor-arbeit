@@ -29,7 +29,7 @@ erzeugt und von einem Smart Contract geprüft; ein Nullifier verhindert Mehrfach
 
 - Node.js ≥ 22.10, npm
 - Circom 2.2.2 (snarkjs kommt über npm)
-- Rust (für `stark/`)
+- Rust (stable) und die RISC-Zero-Toolchain 3.1.0 (für `stark/`)
 
 ## Schnellstart: Circuit
 
@@ -66,6 +66,31 @@ BENCH_HARDFORK=amsterdam npm run benchmark   # Gasregeln von Glamsterdam (wie Se
 ```
 
 Ergebnisse mit Rohdaten und Messumgebung liegen in `benchmarks/results/`, die Methodik in ADR-0006.
+
+## STARK-Vergleich (RISC Zero)
+
+Dieselbe Prüflogik wie das Circuit (EdDSA-Poseidon auf BabyJubJub, gleicher Nullifier), als Gast-Programm
+der RISC-Zero-zkVM 3.1.0. Voraussetzung: Rust und die RISC-Zero-Toolchain.
+
+```bash
+curl -L https://risczero.com/install | bash                   # einmalig: rzup
+rzup install cargo-risczero 3.1.0 && rzup install r0vm 3.1.0
+cd stark
+cargo test -p kyc-core                    # 3 Tests: Testvektoren, Nullifier = Groth16, Formbarkeit der Signatur
+cargo build --release -p host
+cargo run --release -p host -- exec       # nur Ausführung: Negativfälle + Zyklenzahl (Sekunden)
+cargo run --release -p host               # ein Beweis (Composite + Succinct), auf einem M1 ca. 1,5 h
+cargo run --release -p host -- bench 10   # Messreihe → benchmarks/results/stark-risc0-<Zeit>.json
+```
+
+Die Messreihe läuft viele Stunden: nur am Netzteil starten, z. B. mit `caffeinate -i -s` davor (macOS).
+Testvektoren neu erzeugen (nach Änderungen an Wallet oder Circuit, setzt einen Circuit-Build voraus):
+
+```bash
+node stark/scripts/vectors.ts             # aus dem Repo-Wurzelordner → stark/testdata/vectors.json
+```
+
+Entscheidungen und Einschränkungen in ADR-0008.
 
 ## Sepolia-Testnetz
 
