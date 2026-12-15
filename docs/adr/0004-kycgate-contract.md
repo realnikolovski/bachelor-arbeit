@@ -52,10 +52,22 @@ Gemessen (lokal, Hardhat/EDR): `verify()` ≈ **308 000 Gas**.
   bleibt privat und ist dem Contract daher nicht bekannt.
 - **Issuer-Schlüssel unveränderlich** (`immutable`): kein Schlüsselwechsel und kein Widerruf
   ohne Neu-Deployment. Für den Prototyp gewollt (keine Admin-Rechte).
-- **Lizenz:** Der von snarkjs erzeugte Verifier steht unter GPL-3.0; vor einer
-  Veröffentlichung des Repos die Gesamtlizenz klären.
+- ~~**Lizenz:** Der von snarkjs erzeugte Verifier steht unter GPL-3.0; vor einer
+  Veröffentlichung des Repos die Gesamtlizenz klären.~~ **Geklärt, siehe Nachtrag 2026-12-15.**
 - Verifier gehört zum lokalen zkey: Nach jedem `npm run build` in `circuits/` muss der
   Contract neu deployt werden.
+
+## Nachtrag 2026-12-15: Lizenz des Repositorys
+
+Das gesamte Repository steht unter **GPL-3.0-or-later** (`LICENSE`, SPDX-Kennung in den eigenen
+Solidity-Dateien, `license` in den `package.json`). Gründe: Der generierte Verifier (snarkjs-Vorlage) und die
+eingebundenen circomlib-Templates stehen unter GPL-3.0; eine einheitliche Lizenz vermeidet eine gemischte
+Lizenzlage. Die eigenen Contracts trugen vorher die Kennung MIT.
+
+- Der auf Sepolia deployte Code (ADR-0007) wurde noch mit der MIT-Kennung kompiliert. Die Änderung betrifft nur
+  den Kommentar und damit den Metadaten-Hash im Bytecode, nicht die Logik.
+- Die Rust-Crates in `stark/` erhalten keinen eigenen `license`-Eintrag, damit sich das Gast-Programm und seine
+  Image-ID gegenüber der Messreihe (ADR-0008) nicht ändern; es gilt die `LICENSE` im Wurzelordner.
 
 ## Review
 

@@ -111,6 +111,11 @@ Adressen stehen in `contracts/deployments/sepolia.json`, Entscheidungen in ADR-0
 Forschungsprototyp, **nicht für den Produktivbetrieb** geeignet. Der Trusted Setup ist
 nicht produktionsreif, Contracts sind nicht auditiert.
 
+## Lizenz
+
+GPL-3.0-or-later, siehe [`LICENSE`](LICENSE). Grund: Der von snarkjs erzeugte Verifier und die verwendeten
+circomlib-Templates stehen unter GPL-3.0 (ADR-0004, Nachtrag).
+
 ## Autor
 
 Niko Nikolovski

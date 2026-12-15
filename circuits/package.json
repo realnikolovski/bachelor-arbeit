@@ -1,6 +1,7 @@
 {
   "name": "@zk-kyc/circuits",
   "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
   "private": true,
   "description": "Circom-Circuit für den datensparsamen KYC-Nachweis (Alter, EU-Wohnsitz, Nullifier)",
   "type": "module",
