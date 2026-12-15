@@ -59,3 +59,21 @@ Standard von Hardhat 3.25 nutzen noch „osaka“.
 Kontrolle: Das Verifier-Deployment kostet lokal mit „amsterdam“ exakt so viel wie auf Sepolia
 (3 161 350 Gas). Hardhat kennzeichnet „amsterdam“ als experimentell; die Werte gelten für den
 Stand der EIPs in Hardhat 3.25 und können sich bis zur Mainnet-Aktivierung ändern.
+
+## Nachtrag 2026-12-15: Finale Messreihe auf dem Code-Freeze-Stand
+
+Die Läufe vom 13.12. hatten `gitDirty: true` und gelten nur als Vorlauf. Final sind:
+
+| Datei | Commit | gitDirty |
+|---|---|---|
+| `benchmarks/results/groth16-local-osaka-2026-12-15.{json,csv}` | `e9150eb` | false |
+| `benchmarks/results/groth16-local-amsterdam-2026-12-15.{json,csv}` | `f38bfb1` | false |
+
+- Ein erster Amsterdam-Lauf am 15.12. war `gitDirty: true`, weil die Ergebnisdateien des Osaka-Laufs noch nicht
+  committet waren (das Skript wertet jede unversionierte Datei als Änderung). Er wurde verworfen und nach dem
+  Commit der Osaka-Dateien wiederholt; die Werte beider Läufe lagen innerhalb der Konfidenzintervalle.
+- Ergebnis (Osaka, n = 60 bzw. 30): Beweiszeit Mittel 710 ms / Median 704 ms (vorher 702 / 692), Verifikation
+  off-chain 11,4 / 10,1 ms, Gas Erstverifikation Mittel 308 414 (vorher 308 418), Wiederverifikation 271 450.
+  Amsterdam: Erstverifikation 478 757, Wiederverifikation 272 948. Deployment-Gas, Größen und Constraints
+  unverändert. Die Abweichungen zum Vorlauf liegen im Bereich der Streuung; die Aussagen in Kap. 5.2 bleiben gleich.
+- Die Umstellung der SPDX-Kennung (ADR-0004, Nachtrag) hat das Deployment-Gas nicht verändert.
