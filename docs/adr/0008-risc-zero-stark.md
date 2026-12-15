@@ -59,6 +59,29 @@ dieselben Eingaben akzeptiert und ablehnt wie das Circom-Circuit.
 - Die Timebox aus ADR-0002 (14.12.) ist für die Implementierung eingehalten; die Messung endet
   einen Tag später. Ein Fallback auf Literaturwerte ist nicht nötig.
 
+## Nachtrag 2026-12-15: Ergebnis der Messreihe
+
+Messreihe vom 14.12., 11:46, bis 15.12.2026, 05:24, am Netzteil. Zuvor lehnte der Gast alle 5
+Negativfälle ab. Rohdaten: `benchmarks/results/stark-risc0-1797245220.json`, Konsolenausgabe:
+`benchmarks/results/stark-risc0-1797245220.log`. Alle 10 Läufe sind vollständig.
+
+| Kennzahl (n = 10) | Mittelwert | Median | SD | 95 %-KI (t, df = 9) | Min–Max |
+|---|---|---|---|---|---|
+| Composite-Beweis | 88,98 min | 85,71 min | 6,75 min | [84,15; 93,81] | 82,20–101,12 |
+| Composite-Prüfung | 467,6 ms | 459,4 ms | 32,6 ms | [444,3; 490,9] | 446,8–557,7 |
+| Kompression zu Succinct | 16,70 min | 16,02 min | 1,31 min | [15,76; 17,64] | 15,57–19,51 |
+| Succinct-Prüfung | 15,04 ms | 14,49 ms | 1,26 ms | [14,14; 15,94] | 14,16–18,05 |
+
+- Größen: Composite-Receipt 8 147 782–8 370 524 B (29 bzw. 30 Segmente, je nach Eingabe;
+  27,7–28,4 Mio. Zyklen im Gast), Succinct-Receipt immer 224 522 B.
+- **Lauf 6 ist gestört:** In diese Zeit fielen eigene Testläufe (Circuit- und Contract-Tests,
+  ca. 1,5 min CPU-Last). Lauf 6 hat die längste Beweiszeit (101,1 min) und die mit Abstand
+  längste Prüfzeit (557,7 ms; sonst ≤ 470 ms). Er bleibt in der Auswertung, weil auch ungestörte
+  Läufe stark streuen (Lauf 3: 98,3 min, Lauf 5: 95,7 min). Berichtet wird deshalb der
+  **Median**. Ohne Lauf 6 läge der Mittelwert bei 87,6 min bzw. 457,6 ms.
+- Die Schätzung „rund 1,5 h je Lauf“ (siehe Stichprobe) bestätigt sich: Composite und Kompression
+  zusammen im Mittel ≈ 106 min.
+
 ## Review
 
 - Code geprüft am: 2026-12-14

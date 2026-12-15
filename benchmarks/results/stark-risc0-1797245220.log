@@ -1,0 +1,46 @@
+Start: Mon Dec 14 11:46:57 CET 2026
+Now drawing from 'AC Power'
+
+thread 'main' (1) panicked at src/main.rs:11:19:
+Nachweis nicht möglich: InvalidSignature
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (1) panicked at src/main.rs:11:19:
+Nachweis nicht möglich: InvalidSignature
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (1) panicked at src/main.rs:11:19:
+Nachweis nicht möglich: TooYoung
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (1) panicked at src/main.rs:11:19:
+Nachweis nicht möglich: Expired
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (1) panicked at src/main.rs:11:19:
+Nachweis nicht möglich: NotEu
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Negativfälle: 5 von 5 korrekt abgelehnt
+Zyklen (Ausführung): 27725215 in 29 Segment(en)
+ 1 composite Beweis        5254007 ms · Prüfung   446.8 ms · Receipt  8147782 B · Seal  8140972 B
+ 1 succinct  Kompression    954873 ms · Prüfung    14.2 ms · Receipt   224522 B · Seal   222668 B
+ 2 composite Beweis        5090362 ms · Prüfung   463.7 ms · Receipt  8370524 B · Seal  8363528 B
+ 2 succinct  Kompression   1114065 ms · Prüfung    14.2 ms · Receipt   224522 B · Seal   222668 B
+ 3 composite Beweis        5899230 ms · Prüfung   458.4 ms · Receipt  8161030 B · Seal  8154220 B
+ 3 succinct  Kompression    963518 ms · Prüfung    14.4 ms · Receipt   224522 B · Seal   222668 B
+ 4 composite Beweis        5066911 ms · Prüfung   453.5 ms · Receipt  8147782 B · Seal  8140972 B
+ 4 succinct  Kompression   1008515 ms · Prüfung    16.3 ms · Receipt   224522 B · Seal   222668 B
+ 5 composite Beweis        5741155 ms · Prüfung   467.3 ms · Receipt  8370524 B · Seal  8363528 B
+ 5 succinct  Kompression   1170541 ms · Prüfung    18.1 ms · Receipt   224522 B · Seal   222668 B
+ 6 composite Beweis        6067246 ms · Prüfung   557.6 ms · Receipt  8161030 B · Seal  8154220 B
+ 6 succinct  Kompression   1005224 ms · Prüfung    15.2 ms · Receipt   224522 B · Seal   222668 B
+ 7 composite Beweis        5174545 ms · Prüfung   449.6 ms · Receipt  8147782 B · Seal  8140972 B
+ 7 succinct  Kompression    954691 ms · Prüfung    14.2 ms · Receipt   224522 B · Seal   222668 B
+ 8 composite Beweis        5050505 ms · Prüfung   460.3 ms · Receipt  8370524 B · Seal  8363528 B
+ 8 succinct  Kompression    958710 ms · Prüfung    15.1 ms · Receipt   224522 B · Seal   222668 B
+ 9 composite Beweis        5110513 ms · Prüfung   448.9 ms · Receipt  8161030 B · Seal  8154220 B
+ 9 succinct  Kompression    953977 ms · Prüfung    14.6 ms · Receipt   224522 B · Seal   222668 B
+10 composite Beweis        4931749 ms · Prüfung   469.8 ms · Receipt  8147782 B · Seal  8140972 B
+10 succinct  Kompression    933969 ms · Prüfung    14.2 ms · Receipt   224522 B · Seal   222668 B
+Gespeichert: <Repo>/stark/host/../../benchmarks/results/stark-risc0-1797245220.json
+Ende: Tue Dec 15 05:23:52 CET 2026 (Exit 0)
