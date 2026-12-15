@@ -15,7 +15,7 @@ Messreihe mit Streuungsmaß, deren Rohdaten im Repository liegen.
 
 | Punkt | Festlegung | Begründung |
 |---|---|---|
-| Stichprobe | n = 30 je Messreihe | Im Exposé festgelegt; reicht für ein t-basiertes 95-%-Konfidenzintervall. |
+| Stichprobe | n = 30 je Messreihe | ~~Im Exposé festgelegt;~~ Eigene Festlegung im Projektplan (`thesis/PLAN.md`), **nicht** im Exposé (siehe Nachtrag 2026-12-15b); reicht für ein t-basiertes 95-%-Konfidenzintervall. |
 | Proben | Jede Probe mit eigener Wallet (eigenes Geheimnis, eigener Nullifier) und eigener, frischer Adresse | Kein Caching-Effekt durch identische Eingaben; Erstverifikation schreibt wie in der Praxis in leere Speicherplätze. |
 | Kaltstart | Erster Beweis im Prozess separat ausgewiesen, nicht in der Statistik | Enthält einmalige Initialisierung (Kurve, Worker-Threads); für die Nutzererfahrung relevant, aber kein Dauerwert. |
 | Aufwärmen | 3 Läufe verworfen | JIT-Kompilierung und Speicherallokation stabilisieren sich. |
@@ -77,3 +77,12 @@ Die Läufe vom 13.12. hatten `gitDirty: true` und gelten nur als Vorlauf. Final 
   Amsterdam: Erstverifikation 478 757, Wiederverifikation 272 948. Deployment-Gas, Größen und Constraints
   unverändert. Die Abweichungen zum Vorlauf liegen im Bereich der Streuung; die Aussagen in Kap. 5.2 bleiben gleich.
 - Die Umstellung der SPDX-Kennung (ADR-0004, Nachtrag) hat das Deployment-Gas nicht verändert.
+
+## Nachtrag 2026-12-15b: Herkunft von n = 30
+
+Die Begründung „Im Exposé festgelegt“ war falsch. Das Exposé (Abschn. 3.4) nennt die Messgrößen
+(Beweiszeit, Verifikationszeit und Gas, Beweisgröße, Setup), aber **keine Stichprobengröße**; geprüft am
+15.12.2026 im Exposé-PDF. n = 30 stammt aus dem eigenen Projektplan (`thesis/PLAN.md`, Messgrößen).
+Die Entscheidung selbst bleibt gültig, nur die Begründung ändert sich: n = 30 ist eine eigene
+methodische Festlegung. Folge: Die STARK-Reihe mit n = 10 (ADR-0008) ist eine Abweichung vom eigenen
+Plan, nicht vom Exposé.

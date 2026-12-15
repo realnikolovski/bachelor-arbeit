@@ -27,7 +27,7 @@ dieselben Eingaben akzeptiert und ablehnt wie das Circom-Circuit.
 | Prover | Lokal auf der CPU (`r0vm`), kein Bonsai/Boundless, keine GPU | Gleiche Hardware wie die Groth16-Messung (ADR-0006); keine Daten an Dritte. |
 | Receipt-Arten | Je Lauf ein Composite-Beweis (ein STARK je Segment) und dessen Kompression zu einem Succinct-Receipt; Zeiten getrennt | Composite ist der direkte Beweis, Succinct die für die Weitergabe sinnvolle Form. |
 | Einsatzort | Nur off-chain gemessen, kein Solidity-Verifier | Siehe Alternativen. |
-| Stichprobe | n = 10 statt n = 30 | Ein Lauf dauert auf dem M1 rund 1,5 h; n = 30 wären ≈ 45 h. Abweichung vom Exposé, mit Betreuung/Arbeit offen zu benennen. |
+| Stichprobe | n = 10 statt n = 30 | Ein Lauf dauert auf dem M1 ~~rund 1,5 h; n = 30 wären ≈ 45 h~~ im Median 102,8 min (≈ 1,7 h, gemessen); n = 30 wären ≈ 51 h. ~~Abweichung vom Exposé,~~ Abweichung vom eigenen Plan (ADR-0006; das Exposé nennt kein n), in der Arbeit offen zu benennen. Siehe Nachtrag 2026-12-15b. |
 | Ablage | `benchmarks/results/stark-risc0-<Unixzeit>.json`, nach jedem Lauf gesichert, mit Image-ID und Zyklenzahl | Abbruch verliert keine fertigen Läufe; Image-ID belegt, welcher Gast-Code bewiesen wurde. |
 
 ## Betrachtete Alternativen
@@ -38,7 +38,7 @@ dieselben Eingaben akzeptiert und ablehnt wie das Circom-Circuit.
 | On-Chain-Verifikation über den RISC-Zero-Groth16-Wrapper | Gas auf Sepolia messbar | Der Wrapper erzeugt einen Groth16-Beweis über den STARK-Verifier – on-chain würde wieder Groth16 gemessen (mit Trusted Setup von RISC Zero). Zusätzlich x86-Docker nötig, auf dem M1 nur emuliert. |
 | Cairo / Stone / Stwo | Native STARK-Sprache | Neue Sprache, BabyJubJub und Poseidon-BN254 müssten nachgebaut werden (ADR-0002). |
 | Bonsai/Boundless (entfernte Prover) | Minuten statt Stunden | Eingaben (inkl. Holder-Geheimnis) verlassen den Rechner; Hardware nicht vergleichbar; Konto nötig. |
-| n = 30 wie im Exposé | Gleiche Methodik wie Groth16 | ≈ 45 h reine Rechenzeit, im Zeitplan nicht unterzubringen. |
+| n = 30 ~~wie im Exposé~~ wie bei Groth16 (ADR-0006) | Gleiche Methodik wie Groth16 | ~~≈ 45 h~~ ≈ 51 h reine Rechenzeit, im Zeitplan nicht unterzubringen. |
 
 ## Konsequenzen
 
@@ -79,8 +79,23 @@ Negativfälle ab. Rohdaten: `benchmarks/results/stark-risc0-1797245220.json`, Ko
   längste Prüfzeit (557,7 ms; sonst ≤ 470 ms). Er bleibt in der Auswertung, weil auch ungestörte
   Läufe stark streuen (Lauf 3: 98,3 min, Lauf 5: 95,7 min). Berichtet wird deshalb der
   **Median**. Ohne Lauf 6 läge der Mittelwert bei 87,6 min bzw. 457,6 ms.
-- Die Schätzung „rund 1,5 h je Lauf“ (siehe Stichprobe) bestätigt sich: Composite und Kompression
-  zusammen im Mittel ≈ 106 min.
+- ~~Die Schätzung „rund 1,5 h je Lauf“ (siehe Stichprobe) bestätigt sich: Composite und Kompression
+  zusammen im Mittel ≈ 106 min.~~ **Falsch, siehe Nachtrag 2026-12-15b:** 106 min sind ≈ 1,8 h; die
+  Schätzung von 1,5 h war zu niedrig.
+
+## Nachtrag 2026-12-15b: Stichprobe und Laufzeit richtiggestellt
+
+- **n = 30 steht nicht im Exposé.** Das Exposé nennt keine Stichprobengröße (PDF geprüft am 15.12.2026);
+  n = 30 ist eine eigene Festlegung aus `thesis/PLAN.md` (ADR-0006, Nachtrag 2026-12-15b). n = 10 ist
+  daher eine Abweichung vom eigenen Plan und wird in der Arbeit als methodische Einschränkung begründet,
+  nicht als Exposé-Abweichung.
+- **Laufzeit je Lauf** (Composite + Kompression, aus den Rohdaten): Median 102,8 min, Mittel 105,7 min,
+  Spanne 97,8–117,9 min. Die frühere Angabe „rund 1,5 h“ entsprach nur dem Composite-Beweis allein
+  (Median 85,7 min). Hochgerechnet wären n = 30 ≈ 51 h statt ≈ 45 h.
+- Reine Beweiszeit der gesamten Reihe: 17,6 h (Schätzung in „Konsequenzen“: rund 15 h).
+- **Neue Exposé-Abweichung, bisher nicht benannt:** Das Exposé verlangt als Kriterium „Verifikationszeit
+  und Gas-Kosten: Aufwand der on-chain Verifikation“ für beide Verfahren. Der STARK wurde nur off-chain
+  geprüft (Entscheidung „Einsatzort“ oben). Das ist in der Arbeit als Abweichung vom Exposé zu nennen.
 
 ## Review
 
